@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infocoms-toolkit"
+version = "0.1.0"
+description = "Build accessible static news digests from RSS and Atom feeds."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+keywords = ["rss", "atom", "static-site", "news", "sitemap"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: WWW/HTTP :: Site Management",
+]
+
+[project.scripts]
+infocoms-toolkit = "infocoms_toolkit.cli:main"
+
+[project.urls]
+Repository = "https://github.com/bryanpdro-bit/infocoms-toolkit"
+Issues = "https://github.com/bryanpdro-bit/infocoms-toolkit/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
