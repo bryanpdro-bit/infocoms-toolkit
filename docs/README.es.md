@@ -4,6 +4,8 @@ Herramienta de código abierto e independiente para generar portales estáticos 
 
 [English](../README.md)
 
+**[Ver demostración en línea](https://bryanpdro-bit.github.io/infocoms-toolkit/)** — portal de ejemplo con entradas ficticias de RSS y Atom.
+
 ## Funciones
 
 - Lectura de RSS 2.0 y Atom 1.0 desde archivos locales en UTF-8 o URLs configuradas.

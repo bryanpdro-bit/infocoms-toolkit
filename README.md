@@ -4,6 +4,8 @@ An independent, open-source command-line tool that turns RSS and Atom feeds into
 
 [Español](docs/README.es.md) · [Configuration](docs/configuration.md) · [Deployment](docs/deployment.md) · [Contributing](CONTRIBUTING.md)
 
+**[Live demo (Spanish)](https://bryanpdro-bit.github.io/infocoms-toolkit/)** — a generated example using fictional RSS and Atom entries.
+
 ## What it does
 
 - Reads RSS 2.0 and Atom 1.0 from configured URLs or local UTF-8 XML files.
