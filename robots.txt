@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bryanpdro-bit.github.io/infocoms-toolkit/sitemap.xml

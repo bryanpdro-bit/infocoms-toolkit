@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-22T00:00:00+00:00",
+  "entries": [
+    {
+      "title": "Una biblioteca inaugura un club de programación gratuito",
+      "url": "https://bryanpdro-bit.github.io/infocoms-toolkit/fuentes/club.html",
+      "published": "2026-12-21T11:00:00+00:00",
+      "source": "Demostración Atom",
+      "category": "Comunidad"
+    },
+    {
+      "title": "Un laboratorio comunitario abre un taller solar",
+      "url": "https://bryanpdro-bit.github.io/infocoms-toolkit/fuentes/taller.html",
+      "published": "2026-12-20T13:00:00+00:00",
+      "source": "Demostración RSS",
+      "category": "Tecnología"
+    },
+    {
+      "title": "Voluntarios cartografían la accesibilidad del barrio",
+      "url": "https://bryanpdro-bit.github.io/infocoms-toolkit/fuentes/mapa.html",
+      "published": "2026-12-19T10:00:00+00:00",
+      "source": "Demostración RSS",
+      "category": "Tecnología"
+    }
+  ]
+}
