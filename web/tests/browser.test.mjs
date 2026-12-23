@@ -41,7 +41,7 @@ try{
   await $("age").selectOption("7");await count(3);
   await $("clear").click();await count(0);
   assert.equal(await $("download-html").isDisabled(),true);
-  await page.getByText("Pegar XML",{exact:true}).click();
+  await page.getByRole("radio",{name:"Pegar XML",exact:true}).check();
   await $("name").fill("Adversarial example");await $("category").fill("Local");
   const dt=new Date().toISOString();
   const rss=`<rss version="2.0"><channel><item><title>&lt;img src=x onerror=alert(1)&gt;</title><link>https://example.org/safe?utm_source=x</link><pubDate>${dt}</pubDate></item><item><title>Unsafe</title><link>javascript:alert(1)</link><pubDate>${dt}</pubDate></item><item><title>Old</title><link>https://example.org/date</link><pubDate>bad</pubDate></item></channel></rss>`;
@@ -53,12 +53,12 @@ try{
   assert.match(html,/&lt;img/);assert.doesNotMatch(html,/<img src=x/);
   await $("name").fill("Bad");await $("category").fill("Local");await $("xml").fill('<!DOCTYPE rss [<!ENTITY x SYSTEM "file:///etc/passwd">]><rss/>');await $("add").click();
   assert.match(await $("message").innerText(),/DTD/);await count(1);
-  await page.getByText("Archivo XML",{exact:true}).click();
+  await page.getByRole("radio",{name:"Archivo XML",exact:true}).check();
   await $("name").fill("Atom");await $("category").fill("Local");
   const atom=`<feed xmlns="http://www.w3.org/2005/Atom" xml:base="https://example.org/news/"><entry><title>Atom item</title><link href="item"/><updated>${dt}</updated></entry></feed>`;
   await $("file").setInputFiles({name:"atom.xml",mimeType:"application/xml",buffer:Buffer.from(atom)});await $("add").click();await count(2);
   assert.equal(await page.locator("#headlines a").filter({hasText:"Atom item"}).getAttribute("href"),"https://example.org/news/item");
-  await page.getByText("URL HTTPS",{exact:true}).click();
+  await page.getByRole("radio",{name:"URL HTTPS",exact:true}).check();
   await $("name").fill("Local URL");await $("category").fill("Local");await $("url").fill("https://127.0.0.1/test.xml");await $("add").click();
   assert.match(await $("message").innerText(),/URL HTTPS pública/);
   // CORS-compatible response is intercepted, no third-party traffic.
