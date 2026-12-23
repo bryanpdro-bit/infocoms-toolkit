@@ -6,6 +6,8 @@ Herramienta de código abierto e independiente para generar portales estáticos 
 
 **[Ver demostración en línea](https://bryanpdro-bit.github.io/infocoms-toolkit/)** — portal de ejemplo con entradas ficticias de RSS y Atom.
 
+**[Probar Studio en tu navegador](https://bryanpdro-bit.github.io/infocoms-toolkit/studio/)** — importa XML, filtra titulares y exporta HTML o JSON, sin instalar nada ni crear cuentas. [Guía de Studio en español](../web/README.es.md).
+
 ## Funciones
 
 - Lectura de RSS 2.0 y Atom 1.0 desde archivos locales en UTF-8 o URLs configuradas.

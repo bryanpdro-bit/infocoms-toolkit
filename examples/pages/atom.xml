@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Demostración Atom</title><id>https://bryanpdro-bit.github.io/infocoms-toolkit/fuentes/atom</id><updated>2026-12-21T11:00:00Z</updated>
+<entry><title>Una biblioteca inaugura un club de programación gratuito</title><id>https://bryanpdro-bit.github.io/infocoms-toolkit/fuentes/club.html</id><link href="https://bryanpdro-bit.github.io/infocoms-toolkit/fuentes/club.html"/><published>2026-12-21T11:00:00Z</published><updated>2026-12-21T11:00:00Z</updated></entry>
+<entry><title>Duplicado de taller solar</title><id>https://bryanpdro-bit.github.io/infocoms-toolkit/fuentes/taller.html</id><link href="https://bryanpdro-bit.github.io/infocoms-toolkit/fuentes/taller.html#detalle"/><published>2026-12-19T12:00:00Z</published><updated>2026-12-19T12:00:00Z</updated></entry>
+</feed>

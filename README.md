@@ -4,7 +4,9 @@ An independent, open-source command-line tool that turns RSS and Atom feeds into
 
 [Español](docs/README.es.md) · [Configuration](docs/configuration.md) · [Deployment](docs/deployment.md) · [Contributing](CONTRIBUTING.md)
 
-**[Live demo (Spanish)](https://bryanpdro-bit.github.io/infocoms-toolkit/)** — a generated example using fictional RSS and Atom entries.
+**[Live static demo (Spanish)](https://bryanpdro-bit.github.io/infocoms-toolkit/)** — a generated example using fictional RSS and Atom entries.
+
+**[Try Studio in your browser](https://bryanpdro-bit.github.io/infocoms-toolkit/studio/)** — import, filter and export your own authorized feeds, without installation or accounts. Learn how it works in the [Studio documentation](web/README.md).
 
 ## What it does
 
@@ -86,6 +88,10 @@ Publish the contents of the output folder with your chosen static host. See [dep
 | `--allow-partial` | Build despite some source failures, but never when every source failed. |
 
 The output directory must be new or a previously generated directory. Everything in a generated directory can be replaced on rebuild; do not store hand-written files or secrets there.
+
+## Browser Studio
+
+Studio runs entirely in your browser. Import an XML file, paste RSS or Atom, or fetch a public HTTPS feed if the publisher allows CORS. Preview the data and download a standalone HTML digest or JSON export. There are no external JavaScript libraries, tracking or account requirements. Direct URL imports are opt-in, contact the feed host and may be blocked by CORS; use an authorized local XML file if that happens. See [Studio details](web/README.md) and [Spanish instructions](web/README.es.md).
 
 ## Development and tests
 

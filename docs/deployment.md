@@ -49,3 +49,7 @@ A failed build must not deploy an empty or broken site. The default strict mode 
 ## Cloudflare Pages and other static hosts
 
 In your own site repository, configure the build command to install the toolkit and run the build, for example `python -m pip install . && infocoms-toolkit build --config config.json --output dist/site` when the repository includes the toolkit source. Use `dist/site` as the publish directory. Verify the build environment has Python 3.10 or later and network access to your configured feeds. No particular hosting provider account is required by the toolkit. The actual deployment is your responsibility.
+
+## Build the project's public demo and Studio
+
+From the repository root, run `python scripts/build_pages.py --output dist/pages`. This uses the included fictional feeds and copies the browser Studio source into the generated output. The build checks local links and preserves its output marker for safe rebuilds. Publish the result to a static host; the included sample base URL identifies this project's demo, so edit the example configuration before deploying a personal copy.
