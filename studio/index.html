@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Importa RSS y Atom, elimina duplicados y crea un portal de titulares desde tu navegador.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>InfoComs Toolkit Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">Ir a la herramienta</a>
+<header class="topbar">
+  <div class="shell top-inner">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>InfoComs<span class="brand-sub"> Toolkit Studio</span></span></a>
+    <nav aria-label="Navigation">
+      <a class="nav-link" href="https://github.com/bryanpdro-bit/infocoms-toolkit" data-i18n="sourcecode">Código fuente</a>
+      <a class="nav-link" href="https://bryanpdro-bit.github.io/infocoms-toolkit/" data-i18n="demo">Demo estática</a>
+      <div class="language" aria-label="Language">
+        <button type="button" id="lang-es" aria-pressed="true" aria-label="Español">ES</button><button type="button" id="lang-en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+<main class="shell" id="main">
+  <section class="intro">
+    <div>
+      <p class="eyebrow" data-i18n="eyebrow">Herramienta libre para comunidades y medios</p>
+      <h1 data-i18n="headline">De tus fuentes a tu portal.</h1>
+      <p class="lead" data-i18n="lead">Importa RSS o Atom, organiza los titulares y exporta un sitio web estático. Tus fuentes y datos permanecen en tu navegador.</p>
+    </div>
+    <button class="button secondary" id="sample" type="button" data-i18n="sample">Cargar datos de ejemplo</button>
+  </section>
+
+  <div class="workspace">
+    <section class="panel input-panel" aria-labelledby="sources-heading">
+      <h2 id="sources-heading" data-i18n="sources">Fuentes</h2>
+      <p class="muted" data-i18n="sourceHelp">Añade hasta 20 feeds autorizados. No se copian artículos completos.</p>
+      <form id="feed-form" novalidate>
+        <div class="form-columns">
+          <label><span data-i18n="name">Nombre de la fuente</span><input id="name" type="text" maxlength="100" placeholder="Boletín de la comunidad" required></label>
+          <label><span data-i18n="category">Categoría</span><input id="category" type="text" maxlength="70" placeholder="Comunidad" required></label>
+        </div>
+        <fieldset class="source-type">
+          <legend data-i18n="importMethod">Método de importación</legend>
+          <div class="tabs">
+            <label><input type="radio" name="method" value="file" checked><span data-i18n="file">Archivo XML</span></label>
+            <label><input type="radio" name="method" value="paste"><span data-i18n="paste">Pegar XML</span></label>
+            <label><input type="radio" name="method" value="url"><span data-i18n="url">URL HTTPS</span></label>
+          </div>
+        </fieldset>
+        <div class="input-area" id="file-panel"><label class="upload-label"><span data-i18n="selectFile">Selecciona un archivo RSS o Atom</span><input id="file" type="file" accept=".xml,.rss,.atom,application/xml,text/xml,application/rss+xml,application/atom+xml"></label><p class="hint" data-i18n="maxSize">UTF-8 · Máximo 2 MiB por archivo</p></div>
+        <div class="input-area" id="paste-panel" hidden><label><span data-i18n="xmlContent">Contenido XML</span><textarea id="xml" rows="7" spellcheck="false" placeholder="&lt;rss version=&quot;2.0&quot;&gt;..."></textarea></label><p class="hint" data-i18n="maxSize">UTF-8 · Máximo 2 MiB por archivo</p></div>
+        <div class="input-area" id="url-panel" hidden><label><span data-i18n="urlLabel">URL de la fuente pública</span><input id="url" type="url" placeholder="https://example.org/feed.xml"></label><p class="hint" data-i18n="cors">Solo HTTPS y fuentes que permitan acceso desde el navegador (CORS). Si falla, descarga el XML desde su origen e impórtalo aquí.</p></div>
+        <button class="button primary full" type="submit" id="add" data-i18n="add">Añadir fuente</button>
+      </form>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <section class="source-list-section" aria-labelledby="imported-heading">
+        <div class="section-title"><h3 id="imported-heading" data-i18n="imported">Fuentes importadas</h3><span class="small-count" id="source-count">0 / 20</span></div>
+        <ul id="sources-list" class="source-list"></ul>
+        <button class="text-button" id="clear" type="button" disabled data-i18n="clear">Eliminar todas</button>
+      </section>
+    </section>
+
+    <section class="panel results-panel" aria-labelledby="results-heading">
+      <div class="section-title"><h2 id="results-heading" data-i18n="preview">Vista previa</h2><span class="small-count" id="visible-count" aria-live="polite">0</span></div>
+      <div class="stats" aria-label="Statistics">
+        <div><span data-i18n="total">Leídos</span><strong id="total">0</strong></div>
+        <div><span data-i18n="duplicates">Duplicados</span><strong id="duplicates">0</strong></div>
+        <div><span data-i18n="excluded">Fuera de fechas</span><strong id="excluded">0</strong></div>
+        <div><span data-i18n="skipped">Inválidos</span><strong id="skipped">0</strong></div>
+      </div>
+      <div class="filter-bar">
+        <label><span data-i18n="age">Antigüedad máxima</span><select id="age"><option value="1" data-i18n="day1">1 día</option><option value="7" selected data-i18n="day7">7 días</option><option value="30" data-i18n="day30">30 días</option><option value="90" data-i18n="day90">90 días</option><option value="365" data-i18n="day365">365 días</option></select></label>
+        <label><span data-i18n="limit">Límite de entradas</span><select id="limit"><option>10</option><option>25</option><option selected>100</option><option>500</option><option>1000</option></select></label>
+        <label><span data-i18n="category">Categoría</span><select id="category-filter"><option value="" data-i18n="all">Todas</option></select></label>
+      </div>
+      <div class="results-head"><p class="muted" id="result-note" aria-live="polite"></p></div>
+      <div id="headlines" class="headlines"></div>
+      <button class="button secondary" id="more" type="button" hidden data-i18n="more">Mostrar más</button>
+      <section class="export" aria-labelledby="export-heading">
+        <h3 id="export-heading" data-i18n="export">Exportar tu portal</h3>
+        <div class="form-columns"><label><span data-i18n="siteName">Nombre del portal</span><input type="text" id="site-title" maxlength="100" value="Mi portal de noticias"></label><label><span data-i18n="siteDescription">Descripción</span><input type="text" id="site-description" maxlength="300" value="Selección de titulares recientes"></label></div>
+        <div class="export-actions">
+          <button class="button primary" id="download-html" type="button" disabled data-i18n="html">Descargar HTML</button>
+          <button class="button secondary" id="download-json" type="button" disabled data-i18n="json">Descargar JSON</button>
+        </div>
+        <p class="hint" data-i18n="exportHelp">El HTML es autónomo: puedes abrirlo sin conexión o publicarlo en un alojamiento estático. La exportación incluye todas las entradas filtradas por categoría.</p>
+      </section>
+    </section>
+  </div>
+  <aside class="privacy"><div><h2 data-i18n="privacyTitle">Privacidad y uso responsable</h2><p data-i18n="privacy">No hay cuentas, seguimiento ni servidores de procesamiento. Los archivos se procesan localmente. Solo se realiza una solicitud a una fuente externa si eliges el modo URL y pulsas Añadir. Respeta las condiciones de cada fuente y comparte únicamente titulares autorizados.</p></div><a href="https://github.com/bryanpdro-bit/infocoms-toolkit/issues" data-i18n="feedback">Informar de un error o sugerir mejoras</a></aside>
+</main>
+<footer class="shell footer"><span>InfoComs Toolkit · MIT</span><span data-i18n="footer">Software libre, hecho para compartir.</span></footer>
+</body>
+</html>

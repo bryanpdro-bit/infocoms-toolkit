@@ -18,3 +18,5 @@ article h2{font:650 1.25rem/1.35 Georgia,serif;margin:0}article h2 a{color:var(-
 footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.9rem}footer p{margin:.35rem 0}
 @media(max-width:500px){header{padding:1.7rem 0}main{padding:1.5rem 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.studio-link{display:inline-block;margin-top:1.2rem;background:#e1f6ea;color:#123d30;padding:.65rem 1rem;border-radius:6px;font-weight:700;text-decoration:none}.studio-link:hover{text-decoration:underline}
